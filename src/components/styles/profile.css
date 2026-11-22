@@ -1,0 +1,62 @@
+.bottom-left-container {
+  position: fixed;
+  bottom: 2rem;
+  left: 100px;
+  z-index: 3;
+}
+
+.profile-content {
+  margin-top: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  min-height: 500px;
+}
+
+.profile-image-centered {
+  max-width: 500px;
+  width: 100%;
+  height: auto;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.profile-modal {
+  font-family: 'Share Tech Mono', monospace;
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+  animation: successAppear 1s ease-out;
+}
+
+.close-button-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+  width: 100%;
+}
+
+@media (max-width: 960px) {
+  .profile-image-centered {
+    content: url('../igm/perfil_mobile.png');
+    margin: 1rem;
+    max-width: 340px;
+    width: 100%;
+    height: auto;
+  }
+  .profile-content {
+    margin-top: 30px;
+  }
+}

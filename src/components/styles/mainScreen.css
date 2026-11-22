@@ -1,0 +1,161 @@
+.button-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+button {
+    margin: 0.5rem;
+    padding: 0.5rem 1rem;
+}
+
+.main-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    min-height: 100vh;
+    width: 100%;
+    gap: 2rem;
+    /* Clears the fixed menu bar (~93px on desktop, ~79px on mobile) */
+    padding-top: 7rem;
+}
+
+.icons-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.cyber-icon {
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+}
+
+.buttons-container {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    max-width: 100%;
+}
+
+.button-icon {
+    width: 40px;
+    height: auto;
+    margin-right: 16px;
+    vertical-align: middle;
+    object-fit: contain;
+}
+
+.exit-icon {
+    width: 24px;
+    height: auto;
+    margin-right: 8px;
+}
+
+.inventory-icon {
+    width: 48px;
+}
+
+.buttons-container button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.buttons-container .button-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.bottom-left-container {
+    position: fixed;
+    bottom: 20px;
+    left: 100px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 100;
+}
+
+.clock-container {
+    background-color: rgba(243, 81, 76, 0.2);
+    border: 1px solid #F3514C;
+    padding: 10px 15px;
+    border-radius: 3px;
+    color: #5BC8CF;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 1.2rem;
+    min-width: 120px;
+    text-align: center;
+    text-shadow: 0 0 8px #5BC8CF;
+}
+
+.clock-and-exit {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+.slider-container img {
+    transition: opacity 1s ease-in-out;
+}
+
+.fade-in {
+    opacity: 1;
+    transition: opacity 1s ease-in;
+}
+
+.fade-out {
+    opacity: 0;
+    transition: opacity 1s ease-out;
+}
+
+@media screen and (max-width: 960px) {
+    .main-content {
+        padding-top: 6rem;
+    }
+    .buttons-container{
+        flex-direction: column;
+        gap: 0rem;
+        align-items: flex-start;
+        justify-content: flex-start;
+    }
+    button{
+        margin: 0rem;
+        padding: 0rem 1rem; 
+    }
+    .bottom-left-container {
+        display: none !important;
+    }
+    .mobile-bottom-left-content {
+        margin-top: 8rem;
+        margin-bottom: 50px;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    .mobile-bottom-left-content .clock-and-exit {
+        margin-top: 1rem;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    .mobile-bottom-left-content .clock-container {
+        font-size: 1.4rem;
+        min-width: 0;
+    }
+}

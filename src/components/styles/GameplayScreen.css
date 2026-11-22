@@ -1,0 +1,79 @@
+.gameplay-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background-color: black;
+  }
+  
+  .gameplay-video-wrapper {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* 16:9 cover: the iframe always overflows the viewport on one axis */
+  .gameplay-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100vw;
+    height: 56.25vw;
+    min-height: 100vh;
+    min-width: 177.78vh;
+    transform: translate(-50%, -50%);
+    border: 0;
+    pointer-events: none;
+  }
+  
+  .menu-button-container {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 999;
+    pointer-events: auto;
+  }
+  
+  .gameplay-button {
+    position: relative;
+    padding: 15px 30px;
+    background-color: rgba(255, 255, 255, 0.8);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+  }
+  
+  .gameplay-button:hover {
+    background-color: rgba(255, 255, 255, 1);
+  }
+  
+  .menu-button-container a {
+    display: block;
+    text-decoration: none;
+  }
+  
+  .menu-button-container .cyber-btn-2 {
+    position: relative;
+    z-index: 999;
+    pointer-events: auto;
+    background: rgba(243, 81, 76, 0.2);
+  }
+
+  .menu-button-container .cyber-btn-2 .button-shape {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .menu-button-container .cyber-btn-2 .button-content {
+    position: relative;
+    z-index: 2;
+    color: #5BC8CF;
+  }

@@ -1,0 +1,62 @@
+{
+  "labels": {
+    "type": "Tipo",
+    "difficulty": "Dificultad",
+    "description": "Descripción del encargo",
+    "reward": "Recompensa"
+  },
+  "missions": [
+    {
+      "id": 1,
+      "title": "Gig: Chrome de segunda mano",
+      "type": "Robo",
+      "difficulty": "Moderada",
+      "description": "Esta noche duerme en un garaje de Kabuki una furgoneta de los Tyger Claws con una caja de aceleradores de reflejos de Zetatech. Mercancía robada a gente que ya la había robado. Entra, coge la caja y sal sin despertar a nadie. El comprador no quiere sangre en el cartón.",
+      "reward": [
+        "€$ 3.000.",
+        "Un acelerador del lote con la carcasa rajada. El comprador no lo quiere; tú sabrás."
+      ]
+    },
+    {
+      "id": 2,
+      "title": "SOS: Sin cobertura",
+      "type": "Rescate",
+      "difficulty": "Alta",
+      "description": "Un repartidor con tres balas encima, tirado en Pacifica detrás de un centro comercial que nunca llegó a abrir. No tiene suscripción: Trauma Team no va a venir, y la NCPD tampoco. Llévalo vivo a la clínica de Doc Amaya, en Kabuki, antes de que lo encuentren los scavs. Nadie paga mucho por esto. Hazlo igual.",
+      "reward": [
+        "€$ 800.",
+        "Doc Amaya te debe un favor. Los rippers no olvidan a quien les trae pacientes vivos."
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Avistamiento: Vista del Rey",
+      "type": "Ciberpsicosis",
+      "difficulty": "Letal",
+      "description": "Aviso de la NCPD, prioridad alta. Varón, 19 años, alias «Chispa». Aceleradores de reflejos Zetatech de mercado negro, sin registro. Ha partido en dos una parada de autobús en Vista del Rey. Sin víctimas confirmadas, todavía. MaxTac llega en cuarenta minutos.\n\n[Aceptado por STATIC. Retirado del tablón.]",
+      "reward": [
+        "€$ 6.000 si lo entregas vivo.",
+        "MaxTac no hace esa distinción."
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Personal: La salida",
+      "type": "Extracción",
+      "difficulty": "Imposible",
+      "description": "Sacar a Teo de la ciudad antes del amanecer. Un convoy nómada espera al otro lado del control de las Badlands; ya está pagado. MaxTac lo rastrea por la firma de su implante, así que la firma tiene que estar en otro sitio. En otra persona. Autopista sur, sin luces, sin paradas. No mirar atrás.",
+      "reward": [
+        "Un billete de ida.",
+        "No es para mí."
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Venta: El shard de STATIC",
+      "type": "Venta",
+      "difficulty": "Ninguna",
+      "description": "La merc me pidió €$ 20.000 para pagar un convoy y dejó esto como garantía: su shard, con todos sus registros y encargos. Han pasado tres meses. No ha vuelto a cobrar ni a llamar. La NCPD no tiene cuerpo y MaxTac no tiene informe; en esta ciudad, es lo más parecido a un final feliz. Lo pongo a la venta en el mercado de Kabuki. Quien se lo lleve, que lo lea entero.",
+      "reward": "Lo que quieras pagar por él. La deuda ya la doy por perdida."
+    }
+  ]
+}

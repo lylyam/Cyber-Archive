@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="185" height="46" viewBox="0 0 185 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .button-bg {
+    fill: rgba(243, 81, 76, 0.2);
+    transition: fill 0.2s ease;
+  }
+  .button-stroke {
+    stroke: rgba(243, 81, 76, 0.2);
+    stroke-width: 2;
+    transition: all 0.2s ease;
+  }
+  .button:hover .button-bg {
+    fill: rgba(243, 81, 76, 0.4);
+  }
+  .button:hover .button-stroke {
+    stroke: #F3514C;
+  }
+</style>
+<g class="button">
+<path class="button-bg" d="M1.00526 38.1923V45.5H8.17413V0.5H1.00526L1 25.1154L3.26385 27.4231L3.26911 35.8846L1.00526 38.1923Z"/>
+<path class="button-stroke" d="M8.17413 0.5H54.2058L57.6016 3.96154H184V38.1923L176.831 45.5H8.17413M8.17413 0.5V45.5M8.17413 0.5H1.00526L1 25.1154L3.26385 27.4231L3.26911 35.8846L1.00526 38.1923V45.5H8.17413"/>
+</g>
+</svg>

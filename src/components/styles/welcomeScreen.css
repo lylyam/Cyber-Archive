@@ -1,0 +1,348 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+:root {
+  --cyber-red: #F3514C;
+  --cyber-dark: #0a0a0f;
+  --cyber-bg: #1a1a22;
+  --cyber-blue: #F3514C;
+  --cyber-gray: #23232b;
+  --cyber-neon: #F3514C;
+}
+
+.welcome-container {
+  min-height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+.cyber-card {
+  padding: 3rem 2.5rem 2.5rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 320px;
+  max-width: 95vw;
+  position: relative;
+  margin-top: 15vh;
+  justify-content: flex-start;
+}
+
+.cyber-sigil {
+  margin-bottom: 1.2rem;
+  filter: drop-shadow(0 0 8px var(--cyber-neon));
+}
+
+.cyber-title {
+  font-family: 'Share Tech Mono', monospace;
+  color: var(--cyber-red);
+  font-size: 1.2rem;
+  letter-spacing: 0.18em;
+  margin-bottom: 1rem;
+  text-shadow: 0 0 8px var(--cyber-red);
+}
+
+.cyber-subtitle, .cyber-locate {
+  font-family: 'Share Tech Mono', monospace;
+  color: var(--cyber-red);
+  font-size: 0.8rem;
+  margin-bottom: 0.6rem;
+  letter-spacing: 0.12em;
+  text-align: center;
+}
+
+.cyber-locate {
+  color: var(--cyber-red);
+  margin-bottom: 1.2rem;
+}
+
+.progress-wrapper {
+  width: 100%;
+  height: 40px;
+  position: relative;
+  margin: 1.2rem 0 0.7rem 0;
+}
+
+.progress-container {
+  width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.cyber-progress-bar {
+  width: 400px;
+  height: 8px;
+  background: rgba(243, 81, 76, 0.2);
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 12px 2px rgba(243, 81, 76, 0.2) inset;
+  flex: none;
+}
+
+.cyber-progress {
+  height: 100%;
+  background: var(--cyber-red);
+  box-shadow: 0 0 16px 2px var(--cyber-red);
+  border-radius: 8px 0 0 8px;
+  transition: width 0.18s cubic-bezier(.77,0,.18,1);
+  flex: none;
+}
+
+.cyber-percent {
+  font-family: 'Share Tech Mono', monospace;
+  color: var(--cyber-red);
+  font-size: 1rem;
+  text-shadow: 0 0 6px var(--cyber-red);
+  padding-right: 4px;
+  flex: 0 0 auto;
+}
+
+.cyber-verification {
+  margin-top: 1.2rem;
+  font-family: 'Share Tech Mono', monospace;
+  color: #5BC8CF;
+  font-size: 1.2rem;
+  letter-spacing: 0.13em;
+  text-align: center;
+  text-shadow: 0 0 8px #5BC8CF;
+}
+
+.blink {
+  animation: cyber-blink 0.8s steps(2, start) infinite;
+}
+
+@keyframes cyber-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes cyber-fadein {
+  from { opacity: 0; transform: scale(0.98) translateY(30px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.cyber-audio-prompt {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.8);
+  color: #F3514C;
+  padding: 10px 20px;
+  border: 1px solid #F3514C;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  text-align: center;
+  z-index: 1000;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0% { opacity: 1; }
+  50% { opacity: 0.5; }
+  100% { opacity: 1; }
+} 
+
+.cyber-input-wrapper {
+  display: flex;
+  gap: 1rem;
+  margin: 1rem 0;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.cyber-input {
+  font-family: 'Share Tech Mono', monospace;
+  padding: 0.25rem 3.5rem;
+  font-size: 1rem;
+  height: 50px;
+  text-align: center;
+  color: #5BC8CF;
+  border: 1px solid #f3524c40;
+  outline: none;
+}
+
+@media screen and (max-width: 960px){
+  .cyber-card{
+    padding: 2rem 1.5rem 1.5rem 1.5rem;
+  }
+  .cyber-sigil {
+    transform: scale(0.9);
+  }
+  .cyber-subtitle, .cyber-locate{
+    font-size: 0.7rem;
+  }
+  .cyber-locate{
+    margin-bottom: 3rem;
+  }
+  .progress-wrapper {
+    height: 32px;
+    margin: 1rem 0 0.5rem 0;
+  }
+  .progress-container {
+    width: 250px;
+    gap: 3px;
+  }
+  .cyber-progress-bar {
+    width: 250px;
+    height: 6px;
+    border-radius: 6px;
+    box-shadow: 0 0 8px 1px rgba(243, 81, 76, 0.18) inset;
+  }
+  .cyber-progress {
+    border-radius: 6px 0 0 6px;
+  }
+  .cyber-percent {
+    font-size: 0.8rem;
+    padding-right: 2px;
+  }
+  .cyber-verification {
+    font-size: 1rem;
+    margin-top: 0.8rem;
+    letter-spacing: 0.09em;
+    text-shadow: 0 0 5px #5BC8CF;
+  }
+  .cyber-input-wrapper button:hover,
+  .cyber-input-wrapper .CyberButton:hover {
+    transform: scale(0.80) translateY(-2px);
+  }
+  .cyber-input {
+  padding: 0.25rem 2rem;
+  }
+}
+/* Info button: reveals the access code and the project note on hover/focus */
+.cyber-info {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+}
+
+.cyber-info-btn {
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 2px solid #00eaff;
+  border-radius: 50%;
+  background: rgba(0, 234, 255, 0.08);
+  color: #00eaff;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 1.1rem;
+  font-weight: bold;
+  line-height: 1;
+  cursor: help;
+  box-shadow: 0 0 8px rgba(0, 234, 255, 0.6);
+  text-shadow: 0 0 6px #00eaff;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cyber-info-btn:hover,
+.cyber-info-btn:focus-visible {
+  background: rgba(0, 234, 255, 0.2);
+  box-shadow: 0 0 14px #00eaff;
+  outline: none;
+}
+
+.cyber-info-popup {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  width: min(320px, calc(100vw - 32px));
+  padding: 1rem 1.2rem;
+  background: rgba(10, 10, 15, 0.95);
+  border: 1px solid #00eaff;
+  border-radius: 4px;
+  box-shadow: 0 0 16px rgba(0, 234, 255, 0.35);
+  font-family: 'Share Tech Mono', monospace;
+  color: #c8f7fb;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+.cyber-info:hover .cyber-info-popup,
+.cyber-info:focus-within .cyber-info-popup,
+.cyber-info.is-open .cyber-info-popup {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Invisible bridge over the gap so the mouse can reach the popup without closing it */
+.cyber-info-popup::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 14px;
+}
+
+.cyber-info-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: #00eaff;
+}
+
+.cyber-info-code {
+  display: block;
+  margin: 0.3rem auto 0.2rem;
+  padding: 0.2rem 0.6rem;
+  background: transparent;
+  border: 1px dashed rgba(0, 234, 255, 0.5);
+  border-radius: 3px;
+  font-family: inherit;
+  cursor: copy;
+  font-size: 1.4rem;
+  letter-spacing: 0.12em;
+  color: #00eaff;
+  text-shadow: 0 0 8px #00eaff;
+  user-select: all;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.cyber-info-code:hover,
+.cyber-info-code:focus-visible {
+  background: rgba(0, 234, 255, 0.12);
+  border-color: #00eaff;
+  outline: none;
+}
+
+.cyber-info-copy {
+  margin-bottom: 0.8rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: rgba(0, 234, 255, 0.7);
+}
+
+.cyber-info-text {
+  font-size: 0.85rem;
+  line-height: 1.4;
+}

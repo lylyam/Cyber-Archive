@@ -1,0 +1,124 @@
+.mision-button {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+  background-image: url('./misionButton.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 450px;
+  height: 60px;
+  outline: none;
+  background-color: transparent;
+  clip-path: path('M0 0H724V70.1914L712 83H0V0Z');
+  -webkit-clip-path: path('M0 0H724V70.1914L712 83H0V0Z');
+  box-sizing: border-box;
+}
+
+.mision-button:hover,
+.mision-button.hovered {
+  background-image: url('./misionButtonHover.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.mision-button.selected {
+  background-image: url('./misonButtonSelected.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.mision-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  flex-shrink: 0;
+  z-index: 2;
+  position: relative;
+  margin-left: 20px;
+}
+
+.mision-title {
+  color: #00eaff;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-shadow: 0 0 8px rgba(0, 234, 255, 0.5);
+  white-space: nowrap;
+  user-select: none;
+  z-index: 2;
+  position: relative;
+  margin-left: 10px;
+}
+
+.mision-button:active {
+  transform: scale(0.98);
+}
+
+.mision-button:hover .mision-title {
+  text-shadow: 0 0 12px rgba(0, 234, 255, 0.8);
+}
+
+.mision-button.selected .mision-title {
+  text-shadow: 0 0 15px rgba(0, 234, 255, 1);
+}
+
+@media screen and (max-width: 960px) {
+  .mision-button {
+    min-width: 300px;
+    margin: 0;
+  }
+
+  .mision-icon {
+    width: 15px;
+    height: 15px;
+    margin-left: 15px;
+  }
+
+  .mision-title {
+    font-size: 12px;
+    margin-left: 5px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .mision-title {
+    white-space: normal;
+    text-align: center;
+    display: block;
+  }
+  
+}
+
+@media (max-width: 960px) {
+  .mision-button {
+    background-image: url('./misionButton_mobile.png');
+  }
+  
+  .mision-button:hover,
+  .mision-button.hovered {
+    background-image: url('./misionButtonHover_mobile.png');
+  }
+
+  .mision-button.selected {
+    background-image: url('./misionButtonSelected_mobile.png');
+  }
+
+}
+  .mision-title {
+    font-size: 12px;
+    margin-left: 15px;
+    white-space: normal;
+    text-align: left;
+    display: block;
+    max-width: 150px;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }

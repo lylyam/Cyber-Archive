@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+.mission-layout {
+  display: flex;
+  gap: 40px;
+  padding: 20px;
+  max-width: 1200px;
+  margin: 120px auto 0;
+}
+
+.mission-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  min-width: 200px;
+  align-items: flex-start;
+}
+
+.mission-content {
+  flex: 1;
+}
+
+.mission-title {
+  font-family: 'Share Tech Mono', monospace;
+  color: #00eaff;
+  font-size: 20pt;
+  letter-spacing: 0.10em;
+  text-shadow: 0 0 8px #00eaff;
+  margin-bottom: 20px;
+  font-weight: normal;
+}
+
+.mission-divider {
+  height: 1.5px;
+  background: rgba(243, 81, 76, 0.3);
+  margin: 20px 0;
+}
+
+.mission-description {
+  font-family: 'Share Tech Mono', monospace;
+  color: rgba(243, 81, 76, 0.8);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.mission-description strong {
+  color: #F3514C;
+}
+
+@media screen and (max-width: 960px) {
+  .mission-title {
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+    text-shadow: 0 0 6px #00eaff;
+    text-align: left;
+  }
+  .mission-description {
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    line-height: 1.5;
+    margin-bottom: 10px;
+    white-space: pre-line;
+    text-align: left;
+  }
+  .mission-layout {
+    display: flex;
+    flex-direction: column;
+    margin-top: 110px;
+    padding-left: 30px;
+    padding-right: 30px;
+    box-sizing: border-box;
+  }
+  .mission-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    min-width: 200px;
+    align-items: flex-start;
+  }
+  .accordion-content {
+    margin-top: 18px;
+  }
+    .accordion-content .mission-buttons {
+    gap: 7px;
+  }
+  .accordion-header-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+  }
+  .accordion-toggle {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+  }
+}

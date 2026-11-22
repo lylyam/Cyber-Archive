@@ -1,0 +1,98 @@
+:root {
+  --cyber-primary: #5BC8CF;
+  --cyber-accent: #F3514C;
+  --cyber-accent-hover: rgba(243, 81, 76, 0.2);
+  --cyber-gray: #666;
+  --cyber-font: 'Share Tech Mono', monospace;
+  --cyber-clip-path: path('M9.5 1H1V47L4 50V67L1 70V79.5H9.5M9.5 1H71.5L76 5.5H308V70L298.5 79.5H9.5M9.5 1V79.5');
+}
+
+.cyber-btn {
+  position: relative;
+  width: 309px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  font-family: var(--cyber-font);
+  font-size: 1.1rem;
+  letter-spacing: 0.13em;
+  color: var(--cyber-primary);
+  
+  background: transparent;
+  border: none;
+  padding: 0.7rem 2.2rem;
+  clip-path: var(--cyber-clip-path);
+  
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cyber-btn .button-shape {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cyber-btn .button-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  gap: 8px;
+}
+
+.cyber-btn .button-bg {
+  fill: rgba(243, 81, 76, 0.2);
+  transition: fill 0.2s ease;
+}
+
+.cyber-btn .button-stroke {
+  stroke: rgba(243, 81, 76, 0.2);
+  stroke-width: 2;
+  transition: all 0.2s ease;
+}
+
+.cyber-btn:hover .button-bg {
+  fill: rgba(243, 81, 76, 0.4);
+}
+.cyber-btn:hover {
+  background: rgba(243, 81, 76, 0.2);
+  color: #F3514C;
+}
+
+.cyber-btn:hover .button-stroke {
+  stroke: #F3514C;
+}
+
+.cyber-btn:hover {
+  transform: translateY(-2px);
+  color: var(--cyber-primary);
+}
+
+
+.cyber-btn.secondary {
+  background: transparent;
+  color: var(--cyber-primary);
+}
+
+.cyber-btn.secondary:hover:not(:disabled) {
+  background: var(--cyber-accent-hover);
+  color: var(--cyber-primary);
+}
+
+@media screen and (max-width: 768px) {
+  .cyber-btn {
+    font-size: 14pt;
+    transform: scale(0.8);
+  }
+  .cyber-btn:hover:not(:disabled) {
+    transform: scale(0.80) translateY(-2px);
+  }
+  .cyber-btn:hover .button-stroke {
+  stroke:  #F3514C;
+}
+}

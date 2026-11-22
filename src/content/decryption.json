@@ -1,0 +1,33 @@
+{
+  "ui": {
+    "decryptButton": "DECRYPT",
+    "successTitle": "¡DESENCRIPTACIÓN EXITOSA!",
+    "successSubtitle": "Has logrado acceder al sistema",
+    "messageLabel": "El mensaje es:",
+    "continueButton": "Continuar",
+    "fallbackMessage": "¡Desencriptación exitosa!",
+    "errorTitle": "¡DESENCRIPTACIÓN FALLIDA!",
+    "errorSubtitle": "El sistema ha detectado un error en la secuencia",
+    "retryButton": "Reintentar"
+  },
+  "levels": [
+    {
+      "id": 1,
+      "title": "LEVEL 1",
+      "word": "ONE",
+      "log": "LOG 0x01 // Vista del Rey, 23:40\n\nTeo cumple diecinueve.\nLe he regalado el acelerador del gig\nde Kabuki. Amaya se lo ha instalado\ngratis: me debía un favor.\n\nAhora mi hermano caza moscas al vuelo\ny se ríe como cuando tenía seis años.\nDice que es más rápido que yo. Lo es.\n\nEste barrio no regala nada.\nHoy, por una vez, sí. — Static"
+    },
+    {
+      "id": 2,
+      "title": "LEVEL 2",
+      "word": "OF US",
+      "log": "LOG 0x02 // Heywood, 04:05\n\nTeo ya no duerme. Dice que la ciudad\nzumba, que oye pensar a los neones.\nAyer partió un vaso sin darse cuenta.\nAmaya juró que solo era la carcasa.\n\nCada noche oigo el escáner de la NCPD.\nEsta noche ha salido su alias.\nHe aceptado el aviso antes que nadie\ny lo he quitado del tablón.\n\nCuarenta minutos y una mala idea.\nEn Night City no hay otras. — Static"
+    },
+    {
+      "id": 3,
+      "title": "LEVEL 3",
+      "word": "GOT OUT",
+      "log": "LOG 0x03 // Badlands, sin hora\n\nHe clonado la firma de su implante\nen mi deck. Para MaxTac,\nla ciberpsicópata ahora soy yo.\n\nEl convoy ha cruzado. Teo va dormido\nentre bidones, con mi chaqueta puesta.\nLos drones vienen a por mí. Bien.\n\nDicen que de Night City no sale nadie.\nEs verdad a medias: la ciudad siempre\nse cobra a alguien. Esta vez, a mí.\n\nJunta las tres piezas. — Static"
+    }
+  ]
+}
