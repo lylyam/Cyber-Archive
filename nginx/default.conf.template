@@ -1,0 +1,38 @@
+# Rendered at container start: only ${PORT} is replaced (it is the only
+# variable set in the environment); nginx variables like $uri stay as they are.
+server {
+    listen       ${PORT};
+    server_name  _;
+    root         /usr/share/nginx/html;
+
+    server_tokens     off;
+    # Redirects stay relative, so they never leak the container's own port
+    absolute_redirect off;
+
+    gzip            on;
+    gzip_types      text/css application/javascript application/json image/svg+xml;
+    gzip_min_length 1024;
+
+    # add_header inside a location replaces every add_header inherited from
+    # server, so each location includes the security headers itself.
+
+    # Hashed build assets: cache forever. A missing file is a 404, never
+    # index.html, or the browser gets HTML where it expects a script.
+    location /assets/ {
+        include    /etc/nginx/security-headers.conf;
+        add_header Cache-Control "public, max-age=31536000, immutable" always;
+        try_files  $uri =404;
+    }
+
+    # Always revalidated, so a new deploy is picked up on the next visit
+    location = /index.html {
+        include    /etc/nginx/security-headers.conf;
+        add_header Cache-Control "no-cache" always;
+    }
+
+    # SPA fallback: any unknown path serves index.html
+    location / {
+        include   /etc/nginx/security-headers.conf;
+        try_files $uri $uri/ /index.html;
+    }
+}

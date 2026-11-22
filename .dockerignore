@@ -1,0 +1,27 @@
+# Built inside the image; host copies would break or bloat it
+node_modules
+dist
+
+# Media lives in the bucket, never in the image
+media
+
+# Local config and secrets (.env.example is harmless and allowed)
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+service-account*.json
+
+# Not needed to build
+.git
+.gitignore
+.dockerignore
+Dockerfile*
+.engram
+.vscode
+.idea
+*.log
+README.md
+docs

@@ -47,6 +47,8 @@ public/favicon.png
 docs/
   lore.md           lore bible: every in-world string derives from it
 media/              local copies of the media files (git-ignored, never bundled)
+Dockerfile          production image: Vite build, then nginx serving dist/
+nginx/              nginx config: SPA fallback, cache headers, CSP
 ```
 
 ## Media
@@ -71,18 +73,31 @@ e.g. `cwebp -q 72 -resize 1200 0 in.jpg -o media/gallery/archive-051.webp`.
 
 Record every new file in [`CREDITS.md`](CREDITS.md).
 
+## Container image
+
+The production image is built in two stages: Node compiles the site, then
+`nginx-unprivileged` serves `dist/` as a non-root user on `$PORT` (default
+8080). nginx provides the SPA fallback, long caching for hashed `/assets/**`,
+`no-cache` for `index.html`, and the security headers and
+Content-Security-Policy in [`nginx/security-headers.conf`](nginx/security-headers.conf).
+
+`VITE_MEDIA_BUCKET` is a required build argument: Vite bakes it into the
+bundle, so each image is tied to one bucket.
+
+```bash
+docker build --build-arg VITE_MEDIA_BUCKET=<bucket> -t cyber-archive .
+docker run --rm -p 9000:9000 -e PORT=9000 cyber-archive
+curl -I localhost:9000/any/route          # 200, serves index.html
+curl -I localhost:9000/assets/missing.js  # 404
+```
+
+If you add a new third-party origin (fonts, embeds, APIs), add it to the CSP.
+
 ## Infrastructure
 
-Hosting, the media bucket and every other cloud resource are managed outside
-this repo. This repo only builds the static site into `dist/`. Whatever serves
-it must provide:
-
-- an SPA fallback: every unknown path returns `index.html`;
-- a Content-Security-Policy that allows `storage.googleapis.com` (images,
-  audio and the bucket listing), Google Fonts (`fonts.googleapis.com`,
-  `fonts.gstatic.com`) and the YouTube embed (`www.youtube-nocookie.com`);
-- a bucket that allows anonymous `GET` and object listing, with CORS open to
-  the site's origin.
+Where the image runs, the media bucket and every other cloud resource are
+managed outside this repo. The media bucket must allow anonymous `GET` and
+object listing, with CORS open to the site's origin.
 
 ## Credits
 
