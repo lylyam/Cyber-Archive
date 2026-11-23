@@ -8,7 +8,9 @@ gigs that led there.
 All in-world text is an original story set in Night City, the Cyberpunk 2077
 setting, with no characters or plots from the game (see
 [`docs/lore.md`](docs/lore.md)).
-All media is royalty-free (see [`CREDITS.md`](CREDITS.md)).
+The gallery images and sound effects come from Cyberpunk 2077 and belong to
+CD PROJEKT RED (see [`CREDITS.md`](CREDITS.md)). This is a non-commercial fan
+project, not affiliated with or endorsed by CD PROJEKT RED.
 
 ## Stack
 
