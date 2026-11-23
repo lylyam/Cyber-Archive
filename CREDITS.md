@@ -36,7 +36,7 @@ Served from the media bucket, not stored in this repo.
 | `click.mp3` | Sound effect from Cyberpunk 2077 | © CD PROJEKT RED. All rights reserved by their owner |
 | `hover.mp3` | Sound effect from Cyberpunk 2077 | © CD PROJEKT RED. All rights reserved by their owner |
 | `loadingbar.mp3` | Sound effect from Cyberpunk 2077 | © CD PROJEKT RED. All rights reserved by their owner |
-| `soundtrack.mp3` (referenced by the gameplay screen, not uploaded yet) | Instrumental cover of "Never Fade Away" by SAMURAI, the in-game band of Cyberpunk 2077. | Original song © CD PROJEKT RED; cover © its author |
+| `soundtrack.mp3` (gameplay screen) | Instrumental cover of "Never Fade Away" by SAMURAI, the in-game band of Cyberpunk 2077. | Original song © CD PROJEKT RED; cover © its author |
 
 ## UI art in this repo
 
