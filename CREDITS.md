@@ -19,7 +19,7 @@ Rows marked **TODO** still need their source and license filled in.
 
 | Asset | Source | License |
 |---|---|---|
-| Background gameplay video (`aceFr4K9D-Y`) | [YouTube](https://www.youtube.com/watch?v=aceFr4K9D-Y), embedded with `youtube-nocookie.com`, not downloaded or redistributed | YouTube Terms of Service; **TODO** author/channel |
+| Background gameplay video "Cyberpunk Phantom Liberty combat hits way too hard" (`aceFr4K9D-Y`) | [Oyff on YouTube](https://www.youtube.com/watch?v=aceFr4K9D-Y), embedded with `youtube-nocookie.com`, not downloaded or redistributed | YouTube Terms of Service. Gameplay of Cyberpunk 2077: Phantom Liberty, © CD PROJEKT RED |
 
 ## Gallery (`media/gallery/`)
 
@@ -38,7 +38,7 @@ Served from the media bucket, not stored in this repo.
 | `click.mp3` | Sound effect from Cyberpunk 2077 | © CD PROJEKT RED. All rights reserved by their owner |
 | `hover.mp3` | Sound effect from Cyberpunk 2077 | © CD PROJEKT RED. All rights reserved by their owner |
 | `loadingbar.mp3` | Sound effect from Cyberpunk 2077 | © CD PROJEKT RED. All rights reserved by their owner |
-| `soundtrack.mp3` (referenced by the gameplay screen, not uploaded yet) | **TODO** | **TODO** |
+| `soundtrack.mp3` (referenced by the gameplay screen, not uploaded yet) | Instrumental cover of "Never Fade Away" by SAMURAI, the in-game band of Cyberpunk 2077. Cover author: **TODO** | Original song © CD PROJEKT RED; cover © its author |
 
 ## UI art in this repo
 
