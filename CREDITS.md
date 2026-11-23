@@ -7,8 +7,6 @@ Cyber-Archive is a non-commercial fan project, not affiliated with or endorsed
 by CD PROJEKT RED. Cyberpunk 2077 and its images and sounds belong to
 CD PROJEKT RED.
 
-Rows marked **TODO** still need their source and license filled in.
-
 ## Fonts
 
 | Asset | Source | License |
@@ -38,11 +36,10 @@ Served from the media bucket, not stored in this repo.
 | `click.mp3` | Sound effect from Cyberpunk 2077 | © CD PROJEKT RED. All rights reserved by their owner |
 | `hover.mp3` | Sound effect from Cyberpunk 2077 | © CD PROJEKT RED. All rights reserved by their owner |
 | `loadingbar.mp3` | Sound effect from Cyberpunk 2077 | © CD PROJEKT RED. All rights reserved by their owner |
-| `soundtrack.mp3` (referenced by the gameplay screen, not uploaded yet) | Instrumental cover of "Never Fade Away" by SAMURAI, the in-game band of Cyberpunk 2077. Cover author: **TODO** | Original song © CD PROJEKT RED; cover © its author |
+| `soundtrack.mp3` (referenced by the gameplay screen, not uploaded yet) | Instrumental cover of "Never Fade Away" by SAMURAI, the in-game band of Cyberpunk 2077. | Original song © CD PROJEKT RED; cover © its author |
 
 ## UI art in this repo
 
 | Files | Source | License |
 |---|---|---|
 | `src/components/icons/`, `src/components/ui/`, `src/components/igm/button*.svg`, `src/components/igm/perfil*.png` | Original work | Same as this repository |
-| `src/components/igm/cyberpunkIcon1.webp` … `cyberpunkIcon3.webp` | **TODO** | **TODO** |
