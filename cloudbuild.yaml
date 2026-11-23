@@ -26,7 +26,7 @@ steps:
     entrypoint: sh
     args:
       - -c
-      - npx --yes firebase-tools@14 deploy --only hosting:cyber-archive --project ${_WEB_PROJECT} --non-interactive --message "$COMMIT_SHA"
+      - npx --yes firebase-tools@14.27.0 deploy --only hosting:cyber-archive --project ${_WEB_PROJECT} --non-interactive --message "$COMMIT_SHA"
 
 options:
   # Required with a user-specified service account; no logs bucket to pay for
