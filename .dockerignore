@@ -2,13 +2,13 @@
 node_modules
 dist
 
-# Media lives in the bucket, never in the image
-media
+# The local copy of the media. public/media/ is NOT ignored: the build copies
+# the media there before building the image, and it ships inside it.
+/media
 
-# Local config and secrets (.env.example is harmless and allowed)
+# Local config and secrets
 .env
 .env.*
-!.env.example
 *.local
 *.pem
 *.key
@@ -19,6 +19,9 @@ service-account*.json
 .gitignore
 .dockerignore
 Dockerfile*
+cloudbuild*.yaml
+firebase.json
+.firebaserc
 .engram
 .vscode
 .idea

@@ -1,12 +1,11 @@
-import { MEDIA_BASE_URL, MEDIA_LIST_URL } from '../config/media';
+import { GALLERY_MANIFEST_URL, MEDIA_BASE_URL } from '../config/media';
 
 const GALLERY_PREFIX = 'gallery/';
-const IMAGE_TYPES = /^image\//;
 
 // Encode each path segment but keep the `/` separators
 const encodePath = (path) => path.split('/').map(encodeURIComponent).join('/');
 
-// Media service: every file lives in the public bucket configured in config/media.js
+// Media service: every file is served by the site under /media/ (config/media.js)
 class AssetService {
   getAssetUrl(assetPath) {
     return `${MEDIA_BASE_URL}${encodePath(assetPath)}`;
@@ -20,45 +19,21 @@ class AssetService {
     return this.getAssetUrl(`${GALLERY_PREFIX}${imageName}`);
   }
 
-  // Live listing of `gallery/` through the public JSON API: whatever is in the
-  // bucket is what the gallery shows, no manifest to maintain.
+  // The gallery is the manifest written at build time, already sorted. A new
+  // image shows up after the next deploy.
   async getImageList() {
-    const fields = 'items(name,size,contentType,timeCreated,updated),nextPageToken';
-    const items = [];
-    let pageToken;
+    const response = await fetch(GALLERY_MANIFEST_URL, { cache: 'no-cache' });
+    if (!response.ok) {
+      throw new Error(`Error cargando la galería: ${response.status} ${response.statusText}`);
+    }
 
-    do {
-      const params = new URLSearchParams({ prefix: GALLERY_PREFIX, fields });
-      if (pageToken) params.set('pageToken', pageToken);
-
-      const response = await fetch(`${MEDIA_LIST_URL}?${params}`);
-      if (!response.ok) {
-        throw new Error(`Error listando la galería: ${response.status} ${response.statusText}`);
-      }
-
-      const data = await response.json();
-      items.push(...(data.items || []));
-      pageToken = data.nextPageToken;
-    } while (pageToken);
-
-    const images = items
-      .filter((item) => IMAGE_TYPES.test(item.contentType || ''))
-      .map((item) => ({
-        name: item.name.slice(GALLERY_PREFIX.length),
-        size: Number(item.size),
-        contentType: item.contentType,
-        timeCreated: item.timeCreated,
-        timeModified: item.updated,
-      }))
-      .filter((image) => image.name && !image.name.includes('/'))
-      // Stable natural order (1, 2, … 10), never shuffled
-      .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+    const { images = [] } = await response.json();
 
     return {
       images,
       total: images.length,
       timestamp: new Date().toISOString(),
-      source: 'bucket',
+      source: 'manifest',
     };
   }
 
@@ -76,7 +51,7 @@ class AssetService {
       totalSuccessful: results.length,
       totalErrors: 0,
       timestamp: new Date().toISOString(),
-      source: 'bucket',
+      source: 'site',
     };
   }
 }

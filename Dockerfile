@@ -11,11 +11,10 @@ RUN npm ci
 
 COPY . .
 
-# Public bucket that serves gallery/ and audio/. Vite bakes it into the bundle
-# at build time, so it cannot change at runtime: one image per bucket.
-# It is not a secret. Fail here instead of shipping a site with no media.
-ARG VITE_MEDIA_BUCKET
-RUN test -n "$VITE_MEDIA_BUCKET" || { echo "VITE_MEDIA_BUCKET build arg is required" >&2; exit 1; }
+# public/media/ must be in the build context (copied from the media bucket, or
+# with `npm run media:local`). Fail here instead of shipping a site with no media.
+RUN test -d public/media/gallery || { echo "public/media/gallery is missing: copy the media first" >&2; exit 1; }
+# prebuild writes the gallery manifest, then Vite copies public/ into dist/
 RUN npm run build
 
 # --- runtime: only nginx and the built files, running as non-root ---

@@ -24,6 +24,21 @@ server {
         try_files  $uri =404;
     }
 
+    # Media copied in at build time. Not hashed, so cached for an hour; a
+    # missing file is a 404, never index.html.
+    location /media/ {
+        include    /etc/nginx/security-headers.conf;
+        add_header Cache-Control "public, max-age=3600" always;
+        try_files  $uri =404;
+    }
+
+    # The gallery manifest changes with every deploy
+    location = /media/gallery/index.json {
+        include    /etc/nginx/security-headers.conf;
+        add_header Cache-Control "no-cache" always;
+        try_files  $uri =404;
+    }
+
     # Always revalidated, so a new deploy is picked up on the next visit
     location = /index.html {
         include    /etc/nginx/security-headers.conf;

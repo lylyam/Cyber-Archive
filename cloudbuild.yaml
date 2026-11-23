@@ -1,0 +1,33 @@
+# Production: runs on every push to main (never on pull requests).
+# Copies the media from the private bucket, builds the static site and
+# publishes it to Firebase Hosting at cyber-archive.web.app. Runs as the build
+# service account set on the trigger, which can only read the media and
+# publish Hosting releases. Infrastructure: cyber-archive-iac.
+substitutions:
+  _MEDIA_BUCKET: inesfuentes-cyber-archive-media
+  _WEB_PROJECT: inesfuentes-cyber-archive-web
+
+steps:
+  - id: media
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    entrypoint: bash
+    args:
+      - -c
+      - mkdir -p public/media && gcloud storage cp -r gs://${_MEDIA_BUCKET}/gallery gs://${_MEDIA_BUCKET}/audio public/media/
+
+  # prebuild writes the gallery manifest from public/media/gallery/
+  - id: build
+    name: node:24-alpine
+    entrypoint: sh
+    args: [-c, npm ci && npm run lint && npm run build]
+
+  - id: publish
+    name: node:24-alpine
+    entrypoint: sh
+    args:
+      - -c
+      - npx --yes firebase-tools@14 deploy --only hosting:cyber-archive --project ${_WEB_PROJECT} --non-interactive --message "$COMMIT_SHA"
+
+options:
+  # Required with a user-specified service account; no logs bucket to pay for
+  logging: CLOUD_LOGGING_ONLY

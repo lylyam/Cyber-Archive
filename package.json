@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "prebuild": "node scripts/generate-gallery-manifest.mjs",
     "build": "vite build",
+    "media:local": "rm -rf public/media && cp -r media public/media && node scripts/generate-gallery-manifest.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },

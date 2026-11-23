@@ -15,7 +15,8 @@ All media is royalty-free (see [`CREDITS.md`](CREDITS.md)).
 - React 19 + Vite
 - Tailwind CSS 4 + hand-written CSS
 - Fully static build, no backend
-- A public Google Cloud Storage bucket for all media (gallery and audio)
+- Media (gallery and audio) kept in a private bucket and copied into each build
+- Firebase Hosting in production; an nginx container for the private dev environment
 - Background gameplay video embedded from YouTube (`youtube-nocookie.com`)
 
 ## Getting started
@@ -24,15 +25,14 @@ Requirements: Node.js 20.19+ (or 22.12+) and npm.
 
 ```bash
 npm install
-cp .env.example .env   # set VITE_MEDIA_BUCKET to your bucket name
+npm run media:local    # copies media/ into public/media/ and writes the gallery manifest
 npm run dev            # http://localhost:5173
 npm run lint
 npm run build          # outputs to dist/
 npm run preview        # serves dist/ locally
 ```
 
-`VITE_MEDIA_BUCKET` is the only setting. It is read at build time; it is not
-a secret.
+There are no settings and no environment variables.
 
 ## Project layout
 
@@ -40,36 +40,42 @@ a secret.
 src/
   components/       screens (welcome, main, gallery, profile, decryption,
                     mission, gameplay) plus ui/, styles/, icons/, igm/
-  config/media.js   bucket name and public GCS endpoints
-  utils/            assetService (bucket URLs + gallery listing),
+  config/media.js   /media/ paths and the gallery manifest URL
+  utils/            assetService (media URLs + gallery manifest),
                     galleryService, audio helpers
 public/favicon.png
 docs/
   lore.md           lore bible: every in-world string derives from it
-media/              local copies of the media files (git-ignored, never bundled)
-Dockerfile          production image: Vite build, then nginx serving dist/
-nginx/              nginx config: SPA fallback, cache headers, CSP
+scripts/            generate-gallery-manifest.mjs (runs before every build)
+media/              local copies of the media files (git-ignored)
+public/media/       media copied in for a build (git-ignored)
+firebase.json       Firebase Hosting: SPA fallback, cache headers, CSP (production)
+Dockerfile          container image: Vite build, then nginx serving dist/ (dev)
+nginx/              nginx config: same headers as firebase.json
+cloudbuild.yaml     push to main: build and publish to Firebase Hosting
+cloudbuild-dev.yaml push to dev: build the image and deploy the private dev service
 ```
 
 ## Media
 
-Gallery images and audio are not bundled with the app; they are read from the
-bucket configured in `VITE_MEDIA_BUCKET`. Only the UI art (icons, buttons,
-the profile attribute screen) ships inside the build.
+Gallery images and audio are not in git. They live in a private bucket, and
+every build copies them into `public/media/`, so the site serves them itself
+under `/media/`. Only the UI art (icons, buttons, the profile attribute screen)
+lives in `src/`.
 
-Bucket contents:
-
-| Bucket path                     | Use                   | Budget            |
+| Path                            | Use                   | Budget            |
 |---------------------------------|-----------------------|-------------------|
 | `gallery/*.webp`                | Gallery               | ≤ 120 KB each, ≤ 6 MB total |
 | `audio/soundtrack.mp3`          | Gameplay screen loop  | ≤ 3 MB, 128 kbps  |
 | `audio/hover.mp3`, `click.mp3`, `loadingbar.mp3` | UI SFX | ≤ 50 KB each |
 
-The gallery is listed live from the bucket's `gallery/` prefix: upload an
-image and it shows up on the next visit, with no rebuild, manifest or
-redeploy. Name images `archive-NNN.webp` (must match `^[a-zA-Z0-9._-]+$`,
-names are shown as alt text) and resize them to ~1200 px on the long side,
-e.g. `cwebp -q 72 -resize 1200 0 in.jpg -o media/gallery/archive-051.webp`.
+Before each build, `scripts/generate-gallery-manifest.mjs` lists
+`public/media/gallery/` into `index.json`, which the gallery reads. A new image
+shows up after the next deploy. Name images `archive-NNN.webp` (must match
+`^[a-zA-Z0-9._-]+$`, names are shown as alt text) and resize them to ~1200 px
+on the long side, e.g. `cwebp -q 72 -resize 1200 0 in.jpg -o media/gallery/archive-051.webp`.
+
+Everything in the media bucket ends up public on the site.
 
 Record every new file in [`CREDITS.md`](CREDITS.md).
 
@@ -81,11 +87,11 @@ The production image is built in two stages: Node compiles the site, then
 `no-cache` for `index.html`, and the security headers and
 Content-Security-Policy in [`nginx/security-headers.conf`](nginx/security-headers.conf).
 
-`VITE_MEDIA_BUCKET` is a required build argument: Vite bakes it into the
-bundle, so each image is tied to one bucket.
+The media must be in `public/media/` before building the image.
 
 ```bash
-docker build --build-arg VITE_MEDIA_BUCKET=<bucket> -t cyber-archive .
+npm run media:local
+docker build -t cyber-archive .
 docker run --rm -p 9000:9000 -e PORT=9000 cyber-archive
 curl -I localhost:9000/any/route          # 200, serves index.html
 curl -I localhost:9000/assets/missing.js  # 404
@@ -93,11 +99,23 @@ curl -I localhost:9000/assets/missing.js  # 404
 
 If you add a new third-party origin (fonts, embeds, APIs), add it to the CSP.
 
-## Infrastructure
+## Deployment
 
-Where the image runs, the media bucket and every other cloud resource are
-managed outside this repo. The media bucket must allow anonymous `GET` and
-object listing, with CORS open to the site's origin.
+| Branch | Cloud Build file      | Result |
+|--------|-----------------------|--------|
+| `main` | `cloudbuild.yaml`     | Published to Firebase Hosting at `cyber-archive.web.app` |
+| `dev`  | `cloudbuild-dev.yaml` | Image deployed to a private Cloud Run service |
+
+Builds run only on pushes to those branches, never on pull requests. The
+infrastructure (projects, bucket, registry, service accounts, triggers) is in
+a separate Terraform repo, `cyber-archive-iac`.
+
+Production runs in a project with no billing account, so traffic can never
+create a cost. The dev service is private: only the project owner can open it,
+with `gcloud run services proxy cyber-archive-app-dev --region us-central1`.
+
+The security headers live twice, in `firebase.json` and in
+`nginx/security-headers.conf`: change both together.
 
 ## Credits
 

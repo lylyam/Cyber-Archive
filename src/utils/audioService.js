@@ -1,6 +1,6 @@
 import { assetService } from './assetService.js';
 
-// Audio service: caches one HTMLAudioElement per file from the bucket's `audio/`
+// Audio service: caches one HTMLAudioElement per file from the site's `/media/audio/`
 class AudioService {
   constructor() {
     this.audioCache = new Map();

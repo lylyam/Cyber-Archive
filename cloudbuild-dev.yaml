@@ -1,0 +1,36 @@
+# Dev: runs on every push to dev (never on pull requests).
+# Copies the media from the private bucket, builds the container image, pushes
+# it to Artifact Registry and deploys it to the private Cloud Run service
+# cyber-archive-app-dev. Nobody can open that service except the project
+# owner, through `gcloud run services proxy`. Infrastructure: cyber-archive-iac.
+substitutions:
+  _MEDIA_BUCKET: inesfuentes-cyber-archive-media
+  _REGION: us-central1
+  _IMAGE: us-central1-docker.pkg.dev/inesfuentes-cyber-archive-lab/cyber-archive-images/cyber-archive-app
+  _SERVICE: cyber-archive-app-dev
+
+steps:
+  - id: media
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    entrypoint: bash
+    args:
+      - -c
+      - mkdir -p public/media && gcloud storage cp -r gs://${_MEDIA_BUCKET}/gallery gs://${_MEDIA_BUCKET}/audio public/media/
+
+  - id: image
+    name: gcr.io/cloud-builders/docker
+    args: [build, -t, "${_IMAGE}:$COMMIT_SHA", .]
+
+  - id: push
+    name: gcr.io/cloud-builders/docker
+    args: [push, "${_IMAGE}:$COMMIT_SHA"]
+
+  # Only the image changes: scaling, identity and access stay as Terraform set them
+  - id: deploy
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    entrypoint: gcloud
+    args: [run, deploy, "${_SERVICE}", --image, "${_IMAGE}:$COMMIT_SHA", --region, "${_REGION}", --quiet]
+
+options:
+  # Required with a user-specified service account; no logs bucket to pay for
+  logging: CLOUD_LOGGING_ONLY

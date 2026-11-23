@@ -5,7 +5,7 @@ import './styles/GameplayScreen.css';
 import { assetService } from '../utils/assetService';
 
 // Background gameplay is a muted YouTube embed (browsers only allow muted autoplay);
-// the soundtrack plays separately from the media bucket.
+// the soundtrack plays separately from /media/audio/.
 const VIDEO_ID = 'aceFr4K9D-Y';
 const videoSource = `https://www.youtube-nocookie.com/embed/${VIDEO_ID}?autoplay=1&mute=1&loop=1&playlist=${VIDEO_ID}&controls=0&start=2&modestbranding=1&rel=0&playsinline=1`;
 const audioSource = assetService.getAudioUrl('soundtrack.mp3');

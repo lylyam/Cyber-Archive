@@ -1,20 +1,12 @@
-// Public Cloud Storage bucket that holds every media file (gallery and audio).
-// The bucket name comes from the build environment, never from code:
-// set VITE_MEDIA_BUCKET in `.env` (see `.env.example`).
+// Every media file (gallery and audio) is served by the site itself, under
+// /media/. The files are not in git: the build copies them from a private
+// bucket into public/media/, and scripts/generate-gallery-manifest.mjs lists
+// the gallery in index.json.
 //
-// Expected bucket layout:
-//   gallery/<image>.webp
-//   audio/soundtrack.mp3, audio/hover.mp3, audio/click.mp3, audio/loadingbar.mp3
-export const MEDIA_BUCKET = import.meta.env.VITE_MEDIA_BUCKET;
+// Layout:
+//   /media/gallery/<image>.webp, /media/gallery/index.json
+//   /media/audio/soundtrack.mp3, hover.mp3, click.mp3, loadingbar.mp3
+export const MEDIA_BASE_URL = '/media/';
 
-if (!MEDIA_BUCKET) {
-  console.error('VITE_MEDIA_BUCKET is not set: media files will not load. See .env.example');
-}
-
-const GCS_ORIGIN = 'https://storage.googleapis.com';
-
-// Public object URL (XML API endpoint, cacheable at Google's edge)
-export const MEDIA_BASE_URL = `${GCS_ORIGIN}/${MEDIA_BUCKET}/`;
-
-// JSON API endpoint used to list objects anonymously
-export const MEDIA_LIST_URL = `${GCS_ORIGIN}/storage/v1/b/${MEDIA_BUCKET}/o`;
+// Gallery manifest written at build time
+export const GALLERY_MANIFEST_URL = `${MEDIA_BASE_URL}gallery/index.json`;
