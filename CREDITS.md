@@ -38,8 +38,16 @@ Served from the media bucket, not stored in this repo.
 | `loadingbar.mp3` | Sound effect from Cyberpunk 2077 | © CD PROJEKT RED. All rights reserved by their owner |
 | `soundtrack.mp3` (gameplay screen) | Instrumental cover of "Never Fade Away" by SAMURAI, the in-game band of Cyberpunk 2077. | Original song © CD PROJEKT RED; cover © its author |
 
+## Game art in this repo
+
+Stored in `src/` because the main screen imports them at build time.
+
+| Files | Source | License |
+|---|---|---|
+| `src/components/igm/cyberpunkIcon1.webp` (V), `cyberpunkIcon2.webp` (SAMURAI logo), `cyberpunkIcon3.webp` (Relic) | Official Cyberpunk 2077 artwork, tinted and framed | © CD PROJEKT RED. All rights reserved by their owner. Not covered by this repository's license |
+
 ## UI art in this repo
 
 | Files | Source | License |
 |---|---|---|
-| `src/components/icons/`, `src/components/ui/`, `src/components/igm/button*.svg`, `src/components/igm/perfil*.png` | Original work | Same as this repository |
+| `src/components/icons/`, `src/components/ui/`, `src/components/igm/button*.svg`, `src/components/igm/perfil*.png` | Original work | MIT, see [`LICENSE`](LICENSE) |
