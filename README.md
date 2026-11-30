@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://cyber-archive.web.app"><img src="docs/readme/banner.svg" alt="Cyber-Archive: a recovered data shard from Night City" width="100%" /></a>
+<a href="https://cyber-archive.web.app"><img src="docs/readme/banner-v2.svg" alt="Cyber-Archive: a recovered data shard from Night City" width="100%" /></a>
 
 # 💾 Cyber-Archive
 
