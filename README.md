@@ -146,10 +146,6 @@ Everything in the media bucket ends up public on the site. Record every new file
 
 ## 🐳 Docker
 
-<details>
-<summary><b>Build and run the container</b></summary>
-<br>
-
 The container image runs the private dev environment. It is built in two stages: Node compiles
 the site, then `nginx-unprivileged` serves `dist/` as a non-root user on `$PORT` (default 8080).
 nginx provides the SPA fallback, long caching for hashed `/assets/**`, `no-cache` for
@@ -167,8 +163,6 @@ curl -I localhost:9000/assets/missing.js  # 404
 ```
 
 If you add a new third-party origin (fonts, embeds, APIs), add it to the CSP.
-
-</details>
 
 ## ☁️ Deployment
 
