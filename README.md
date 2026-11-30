@@ -29,29 +29,15 @@ decrypt her logs and read the gigs that led there.
 
 </div>
 
-## 🗂️ Inside the shard
+## ✨ Features
 
-<table>
-  <tr>
-    <td width="50%"><img src="docs/readme/welcome.jpg" alt="Welcome screen: THE NIGHT CITY, recovered shard from the Kabuki market, with a field for the access code" /></td>
-    <td width="50%"><img src="docs/readme/profile.jpg" alt="Profile screen: STATIC's attributes, level 100, with 20 points in style, strength, technique, logic and charisma" /></td>
-  </tr>
-  <tr>
-    <td>🔐 <b>Crack the shard</b><br><sub>A 12-digit code opens it. It is part of the story, not a login: it is in the info popup at the bottom of the screen.</sub></td>
-    <td>🧬 <b>Profile</b><br><sub>STATIC's attribute screen, drawn for the project.</sub></td>
-  </tr>
-  <tr>
-    <td><img src="docs/readme/decryption.jpg" alt="Decryption screen: successful decryption showing LOG 0x01, a log written by STATIC" /></td>
-    <td><img src="docs/readme/mission.jpg" alt="Mission screen: list of five gigs with the details of 'SOS: Sin cobertura', a rescue with high difficulty" /></td>
-  </tr>
-  <tr>
-    <td>🔓 <b>Decryption</b><br><sub>Three levels of a memory mini-game. Each one unlocks one of STATIC's logs.</sub></td>
-    <td>🎯 <b>Missions</b><br><sub>The five gigs that led her to the Badlands: type, difficulty, briefing and reward.</sub></td>
-  </tr>
-</table>
-
-Also on the shard: a 🖼️ **gallery** of Night City captures, a 🎧 **soundtrack** and UI sounds,
-a gameplay video playing behind the last screen, and 📱 **mobile layouts** with their own art.
+- 🔐 **Crack the shard**: a 12-digit code opens it. It is part of the story, not a login: it is in the info popup at the bottom of the screen.
+- 🖼️ **Gallery**: Night City captures stored on the shard.
+- 🧬 **Profile**: STATIC's attribute screen, drawn for the project.
+- 🔓 **Decryption**: three levels of a memory mini-game. Each one unlocks one of STATIC's logs.
+- 🎯 **Missions**: the five gigs that led her to the Badlands, with type, difficulty, briefing and reward.
+- 🎧 **Sound**: a soundtrack, UI sounds and a gameplay video playing behind the last screen.
+- 📱 **Mobile friendly**: mobile layouts with their own art.
 
 > [!NOTE]
 > All in-world text is an original story set in Night City, the Cyberpunk 2077 setting, with no
@@ -59,6 +45,14 @@ a gameplay video playing behind the last screen, and 📱 **mobile layouts** wit
 > sound effects and a few pieces of game art come from Cyberpunk 2077 and belong to
 > CD PROJEKT RED (see [`CREDITS.md`](CREDITS.md)). This is a non-commercial fan project, not
 > affiliated with or endorsed by CD PROJEKT RED.
+
+## 🔒 Static & secure
+
+- No secrets, keys or environment files are in this repo. The project, bucket and registry
+  names in the Cloud Build files are public by design: they grant nothing without an
+  authorized Google identity.
+- The site is static: no backend, no API, no user data.
+- Strict security headers and a Content-Security-Policy on every response.
 
 ## 🛠️ Tech stack
 
@@ -80,6 +74,8 @@ npm run media:local    # copies media/ into public/media/ and writes the gallery
 npm run dev            # http://localhost:5173
 ```
 
+To lint and build for production:
+
 ```bash
 npm run lint
 npm run build          # outputs to dist/
@@ -91,7 +87,7 @@ There are no settings and no environment variables.
 > [!TIP]
 > The media files are not in this repo. Without them the app still runs, but the gallery
 > shows a loading error and the sounds stay silent. To try it with your own files, put images
-> in `media/gallery/` and the audio files listed in [Media](#-media) in `media/audio/`, then run
+> in `media/gallery/` and the audio files listed under **Media** below in `media/audio/`, then run
 > `npm run media:local`.
 
 <details>
@@ -123,7 +119,9 @@ CREDITS.md          source and license of every third-party asset
 
 </details>
 
-## 🎵 Media
+<details>
+<summary><b>🎵 Media</b></summary>
+<br>
 
 Gallery images and audio are not in git. They live in a private bucket, and every build copies
 them into `public/media/`, so the site serves them itself under `/media/`. Only the UI art
@@ -144,8 +142,12 @@ to ~1200 px on the long side, e.g. `cwebp -q 72 -resize 1200 0 in.jpg -o media/g
 Everything in the media bucket ends up public on the site. Record every new file in
 [`CREDITS.md`](CREDITS.md).
 
+</details>
+
+## 🐳 Docker
+
 <details>
-<summary><b>🐳 Container image</b></summary>
+<summary><b>Build and run the container</b></summary>
 <br>
 
 The container image runs the private dev environment. It is built in two stages: Node compiles
@@ -186,14 +188,6 @@ dev service is private: only the project owner can open it, with
 
 The security headers live twice, in `firebase.json` and in `nginx/security-headers.conf`:
 change both together.
-
-## 🔒 Security
-
-- No secrets, keys or environment files are in this repo. The project, bucket and registry
-  names in the Cloud Build files are public by design: they grant nothing without an
-  authorized Google identity.
-- The site is static: no backend, no API, no user data.
-- Strict security headers and a Content-Security-Policy on every response.
 
 ## 📄 License
 
