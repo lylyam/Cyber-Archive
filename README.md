@@ -25,7 +25,7 @@ decrypt her logs and read the gigs that led there.
 
 <div align="center">
 
-<img src="docs/readme/demo.gif" alt="Cyber-Archive demo: entering the shard code, the loading bar, the main screen, the profile attributes, solving a decryption level to read one of STATIC's logs and opening a gig in the mission screen" width="720" />
+<img src="docs/readme/demo-v2.gif" alt="Cyber-Archive demo: entering the shard code, the loading bar, the main screen, the profile attributes, solving a decryption level to read one of STATIC's logs and opening a gig in the mission screen" width="800" />
 
 </div>
 
